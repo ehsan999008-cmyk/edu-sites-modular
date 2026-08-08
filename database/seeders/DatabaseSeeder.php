@@ -16,12 +16,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Roles
         $adminRole = Role::create(['name' => 'admin']);
         $teacherRole = Role::create(['name' => 'teacher']);
         $studentRole = Role::create(['name' => 'student']);
 
-        // 2. Users
         $admin = User::create([
             'name' => 'Admin User',
             'email' => 'admin@test.com',
@@ -58,7 +56,6 @@ class DatabaseSeeder extends Seeder
             ]);
         });
 
-        // 3. Courses (teacher_id اکنون به جدول teachers اشاره می‌کند)
         $course1 = Course::create([
             'teacher_id' => $teacher1->id,
             'title' => 'آموزش لاراول از صفر',
@@ -83,7 +80,6 @@ class DatabaseSeeder extends Seeder
             'cover_image' => 'covers/placeholder-ml.jpg',
         ]);
 
-        // 4. Chapters + Sessions + Attachments (for each course)
         foreach ([$course1, $course2, $course3] as $course) {
             for ($c = 1; $c <= 3; $c++) {
                 $chapter = Chapter::create([
@@ -105,13 +101,12 @@ class DatabaseSeeder extends Seeder
                         'type' => 'video',
                         'extension' => 'mp4',
                         'mime_type' => 'video/mp4',
-                        'size' => 10485760, // 10MB نمونه
+                        'size' => 10485760,
                     ]);
                 }
             }
         }
 
-        // 5. Enrollments (students enrolled in courses)
         Enrollment::create(['user_id' => $students[0]->id, 'course_id' => $course1->id]);
         Enrollment::create(['user_id' => $students[1]->id, 'course_id' => $course1->id]);
         Enrollment::create(['user_id' => $students[2]->id, 'course_id' => $course1->id]);
